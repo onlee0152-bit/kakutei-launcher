@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#1e293b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="確定申告 Pro" />
-  <title>撮るだけ確定申告 Pro｜起動・ホーム画面追加</title>
+  <meta name="apple-mobile-web-app-title" content="UN｜お金の習慣" />
+  <title>UN（運）｜撮るだけ確定申告 Pro & 金持ちのキャッシュフロー</title>
 
-  <link rel="icon" type="image/png" href="./icon1024.png" />
-  <link rel="apple-touch-icon" href="./icon1024.png" />
+  <link rel="icon" type="image/png" href="./icon_v2.png" />
+  <link rel="apple-touch-icon" href="./icon_v2.png" />
 
   <style>
     :root {
@@ -20,6 +20,8 @@
       --muted: #6b7280;
       --accent: #1e293b;
       --accent-hover: #0f172a;
+      --sub-btn: #334155;
+      --sub-btn-hover: #1e293b;
       --border: #e5e7eb;
       --soft: #f9fafb;
     }
@@ -42,11 +44,20 @@
       margin: 0 auto;
     }
 
+    .brand-bar {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 24px 20px;
+      padding: 22px 20px;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
       margin-bottom: 16px;
     }
@@ -55,12 +66,12 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .app-icon {
-      width: 60px;
-      height: 60px;
+      width: 58px;
+      height: 58px;
       border-radius: 14px;
       object-fit: cover;
       border: 1px solid var(--border);
@@ -70,20 +81,42 @@
 
     .app-title {
       margin: 0;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 700;
       letter-spacing: 0.01em;
     }
 
     .app-sub {
       margin: 2px 0 0;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
-    .lead {
-      margin: 0 0 18px;
-      font-size: 0.98rem;
+    .app-block {
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .app-block:first-of-type {
+      padding-top: 4px;
+      border-top: none;
+    }
+
+    .step-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-bottom: 6px;
+    }
+
+    .block-desc {
+      margin: 0 0 12px;
+      font-size: 0.92rem;
       color: var(--text);
     }
 
@@ -94,9 +127,9 @@
       text-decoration: none;
       background: var(--accent);
       color: #ffffff;
-      font-size: 1.08rem;
+      font-size: 1.04rem;
       font-weight: 700;
-      padding: 15px 18px;
+      padding: 14px 18px;
       border-radius: 14px;
       transition: background 0.15s ease;
     }
@@ -105,29 +138,37 @@
       background: var(--accent-hover);
     }
 
+    .launch-btn.secondary {
+      background: var(--sub-btn);
+    }
+
+    .launch-btn.secondary:hover {
+      background: var(--sub-btn-hover);
+    }
+
     .note-inline {
-      margin: 10px 0 0;
-      font-size: 0.85rem;
+      margin: 12px 0 0;
+      font-size: 0.83rem;
       color: var(--muted);
       text-align: center;
     }
 
     .guide-title {
       margin: 0 0 10px;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
     }
 
     .guide-desc {
-      margin: 0 0 14px;
-      font-size: 0.92rem;
+      margin: 0 0 12px;
+      font-size: 0.9rem;
       color: var(--muted);
     }
 
     .steps {
       margin: 0;
       padding-left: 20px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .steps li {
@@ -145,7 +186,7 @@
       border-radius: 6px;
       padding: 1px 6px;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     details {
@@ -159,45 +200,61 @@
     summary {
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     details .steps {
       margin-top: 10px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <div class="brand-bar">UN — PREPARE THE VESSEL. LET THE FLOW BEGIN.</div>
+
     <div class="card">
       <div class="app-header">
         <img
-          src="./icon1024.png"
-          alt="撮るだけ確定申告 Pro アイコン"
+          id="launcher-icon"
+          src="./icon_v2.png"
+          alt="UN アプリ アイコン"
           class="app-icon"
-          onerror="this.src='./icon.png'; this.onerror=null;"
         />
         <div>
-          <h1 class="app-title">撮るだけ確定申告 Pro</h1>
-          <p class="app-sub">レシート・領収書の読取＆集計下書き</p>
+          <h1 class="app-title">UN｜お金の習慣シリーズ</h1>
+          <p class="app-sub">領収書を溜めない。お金の流れと余白を整える。</p>
         </div>
       </div>
 
-      <p class="lead">
-        インストール不要で、今すぐブラウザからそのままお使いいただけます。
-      </p>
+      <div class="app-block">
+        <span class="step-tag">STEP 1｜日々の記録</span>
+        <p class="block-desc">レシート・領収書をその場で撮ってデータ化＆仕分け</p>
+        <a
+          id="open-kakutei-btn"
+          class="launch-btn"
+          href="https://kakutei-mobile-wrhkedq9ttn5xzfwvfubm3.streamlit.app/"
+          rel="noopener noreferrer"
+        >
+          撮るだけ確定申告 Pro を開く
+        </a>
+      </div>
 
-      <a
-        id="open-app-btn"
-        class="launch-btn"
-        href="https://kakutei-mobile-wrhkedq9ttn5xzfwvfubm3.streamlit.app/"
-        rel="noopener noreferrer"
-      >
-        今すぐアプリを開く
-      </a>
+      <div class="app-block">
+        <span class="step-tag">STEP 2｜流れと余白の可視化</span>
+        <p class="block-desc">Excel一括合体・スマート決済スクショ読取・3つの器配分</p>
+        <a
+          id="open-cf-btn"
+          class="launch-btn secondary"
+          href="https://un-cashflow.streamlit.app/"
+          rel="noopener noreferrer"
+        >
+          金持ちのキャッシュフローを開く
+        </a>
+      </div>
+
       <p class="note-inline">
-        ※ よく使う方は、下の手順でホーム画面にアイコンを追加すると便利です
+        ※ ホーム画面に追加しておくと、2つのアプリにすぐアクセスできます
       </p>
     </div>
 
@@ -224,14 +281,27 @@
 
   <script>
     (function () {
+      const iconEl = document.getElementById("launcher-icon");
+      if (iconEl) {
+        const fallbacks = ["./icon1024.png", "./icon.png"];
+        let idx = 0;
+        iconEl.addEventListener("error", function () {
+          if (idx < fallbacks.length) {
+            iconEl.src = fallbacks[idx++];
+          }
+        });
+      }
+
       const search = window.location.search || "";
       if (search) {
-        const btn = document.getElementById("open-app-btn");
-        if (btn) {
-          const baseUrl = "https://kakutei-mobile-wrhkedq9ttn5xzfwvfubm3.streamlit.app/";
-          const joiner = baseUrl.includes("?") ? "&" : "?";
-          btn.href = baseUrl + joiner + search.replace(/^\?/, "");
-        }
+        ["open-kakutei-btn", "open-cf-btn"].forEach(function (id) {
+          const btn = document.getElementById(id);
+          if (btn) {
+            const baseUrl = btn.getAttribute("href");
+            const joiner = baseUrl.includes("?") ? "&" : "?";
+            btn.href = baseUrl + joiner + search.replace(/^\?/, "");
+          }
+        });
       }
     })();
   </script>

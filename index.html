@@ -2,70 +2,238 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>撮るだけ確定申告 Pro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e293b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="確定申告 Pro" />
-  <link rel="apple-touch-icon" href="icon_v2.png" />
+  <title>撮るだけ確定申告 Pro｜起動・ホーム画面追加</title>
+
+  <link rel="icon" type="image/png" href="./icon1024.png" />
+  <link rel="apple-touch-icon" href="./icon1024.png" />
+
   <style>
-    body {
-      margin: 0;
-      padding: 24px;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
-      background: #f7f9f8;
-      color: #1f2937;
-      display: flex;
-      min-height: 100vh;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+    :root {
+      --bg: #f5f3ef;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #1e293b;
+      --accent-hover: #0f172a;
+      --border: #e5e7eb;
+      --soft: #f9fafb;
     }
-    .box {
-      max-width: 360px;
-      width: 100%;
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 28px 20px;
+
+    * {
       box-sizing: border-box;
     }
-    .title {
-      font-size: 1.1rem;
+
+    body {
+      margin: 0;
+      padding: 24px 16px 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      margin-bottom: 16px;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .app-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      flex-shrink: 0;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.3rem;
       font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .app-sub {
+      margin: 2px 0 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .lead {
+      margin: 0 0 18px;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .launch-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 1.08rem;
+      font-weight: 700;
+      padding: 15px 18px;
+      border-radius: 14px;
+      transition: background 0.15s ease;
+    }
+
+    .launch-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .note-inline {
+      margin: 10px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .guide-title {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .guide-desc {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .steps {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.95rem;
+    }
+
+    .steps li {
       margin-bottom: 8px;
     }
-    .desc {
-      font-size: 0.9rem;
-      color: #4b5563;
-      margin-bottom: 20px;
-      line-height: 1.5;
+
+    .steps li:last-child {
+      margin-bottom: 0;
     }
-    .btn {
+
+    .badge {
       display: inline-block;
-      padding: 12px 20px;
-      background: #1f6e54;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 8px;
-      font-size: 0.95rem;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 6px;
       font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    details {
+      margin-top: 14px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    details .steps {
+      margin-top: 10px;
+      font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <div class="title">撮るだけ確定申告 Pro</div>
-    <div class="desc">アプリへ移動しています。自動で開かない場合は下のボタンを押してください。</div>
-    <a id="launch-link" class="btn" href="https://kakutei-mobile-wrhkedq9ttn5xzfwvfubm3.streamlit.app/">アプリを開く</a>
+  <div class="container">
+    <div class="card">
+      <div class="app-header">
+        <img
+          src="./icon1024.png"
+          alt="撮るだけ確定申告 Pro アイコン"
+          class="app-icon"
+          onerror="this.src='./icon.png'; this.onerror=null;"
+        />
+        <div>
+          <h1 class="app-title">撮るだけ確定申告 Pro</h1>
+          <p class="app-sub">レシート・領収書の読取＆集計下書き</p>
+        </div>
+      </div>
+
+      <p class="lead">
+        インストール不要で、今すぐブラウザからそのままお使いいただけます。
+      </p>
+
+      <a
+        id="open-app-btn"
+        class="launch-btn"
+        href="https://kakutei-mobile-wrhkedq9ttn5xzfwvfubm3.streamlit.app/"
+        rel="noopener noreferrer"
+      >
+        今すぐアプリを開く
+      </a>
+      <p class="note-inline">
+        ※ よく使う方は、下の手順でホーム画面にアイコンを追加すると便利です
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 class="guide-title">ホーム画面にアイコンを追加する手順（任意）</h2>
+      <p class="guide-desc">
+        <strong>iPhone（Safari）</strong>で開いている場合：
+      </p>
+      <ol class="steps">
+        <li>画面下の <span class="badge">共有（□に↑）</span> をタップします。</li>
+        <li>メニューをスクロールして <span class="badge">ホーム画面に追加</span> を選びます。</li>
+        <li>右上の <span class="badge">追加</span> を押すと、ホーム画面にアイコンが並びます。</li>
+      </ol>
+
+      <details>
+        <summary>Android（Chrome）の手順を見る</summary>
+        <ol class="steps">
+          <li>右上の <span class="badge">︙（メニュー）</span> をタップします。</li>
+          <li><span class="badge">ホーム画面に追加</span> または <span class="badge">アプリをインストール</span> を選びます。</li>
+        </ol>
+      </details>
+    </div>
   </div>
 
- <script>
-  const TARGET_URL = "https://kakutei-mobile-wrhkedq9ttn5xzfwvfubm3.streamlit.app/";
-  document.getElementById("launch-link").href = TARGET_URL;
-  setTimeout(function () {
-    window.location.replace(TARGET_URL);
-  }, 1500);
- </script>
+  <script>
+    (function () {
+      const search = window.location.search || "";
+      if (search) {
+        const btn = document.getElementById("open-app-btn");
+        if (btn) {
+          const baseUrl = "https://kakutei-mobile-wrhkedq9ttn5xzfwvfubm3.streamlit.app/";
+          const joiner = baseUrl.includes("?") ? "&" : "?";
+          btn.href = baseUrl + joiner + search.replace(/^\?/, "");
+        }
+      }
+    })();
+  </script>
 </body>
 </html>
